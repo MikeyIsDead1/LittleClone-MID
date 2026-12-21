@@ -67,7 +67,7 @@ public:
         if (first) { rate = tRate; depth = tDepth; mix = tMix; out = tOut; on = tOn; first = false; }
     }
 
-    void process (float** data, int numSamples, int channels)
+    void process (float* const* data, int numSamples, int channels)
     {
         const int n = std::min (channels, numCh);
         for (int i = 0; i < numSamples; ++i)
