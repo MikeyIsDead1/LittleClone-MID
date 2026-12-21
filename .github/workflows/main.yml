@@ -1,0 +1,17 @@
+name: Build LITTLE CLONE VST3
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LITTLE-CLONE-VST3
+          path: build/LittleClone_artefacts/Release/VST3/
